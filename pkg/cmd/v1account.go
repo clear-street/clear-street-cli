@@ -159,7 +159,7 @@ var v1AccountsPatchAccountByID = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "risk",
-			Usage:    "Risk settings for the account",
+			Usage:    "Changes to an account's risk settings. Omit a field to leave it unchanged.",
 			BodyPath: "risk",
 		},
 	},

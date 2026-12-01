@@ -36,7 +36,7 @@ var v1PrivateMarketsIoisCreateIoi = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "nda-acceptance",
-			Usage:    "Required only when the offering's attached SPV has an NDA agreement.",
+			Usage:    "Explicit electronic acceptance of the NDA rendered by the client.",
 			BodyPath: "nda_acceptance",
 		},
 	},
@@ -119,7 +119,7 @@ var v1PrivateMarketsIoisUpdateIoi = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "nda-acceptance",
-			Usage:    "Required when the SPV's current NDA version is newer than the IOI's\nlatest acceptance. Irrelevant acceptances are rejected.",
+			Usage:    "Explicit electronic acceptance of the NDA rendered by the client.",
 			BodyPath: "nda_acceptance",
 		},
 	},

@@ -312,9 +312,9 @@ func TestV1ScreenerSearchScreener(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"v1:screener", "search-screener",
-			"--column", "[{name: market_cap, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}, {name: price, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}, {name: volume, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}]",
+			"--column", "[{name: market_cap, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}]",
 			"--filter", "[{left: {name: market_cap, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}, op: {name: GREATER_OR_EQUAL, args: [LEFT_INCLUSIVE]}, right: [{value: 1000000000, variable: {name: today, lookback: ONE_DAY, modifier: {args: [30, DAY], name: SUBTRACT}, period: QUARTER}}]}]",
-			"--page-size", "25",
+			"--page-size", "1",
 			"--page-token", "U3RhaW5sZXNzIHJvY2tz",
 			"--sort-case-sensitive=true",
 			"--sort", "[{field: {name: market_cap, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}, direction: DESC}]",
@@ -334,18 +334,10 @@ func TestV1ScreenerSearchScreener(t *testing.T) {
 			"--column.lookback", "ONE_DAY",
 			"--column.period", "QUARTER",
 			"--column.value-type", "DECIMAL",
-			"--column.name", "price",
-			"--column.lookback", "ONE_DAY",
-			"--column.period", "QUARTER",
-			"--column.value-type", "DECIMAL",
-			"--column.name", "volume",
-			"--column.lookback", "ONE_DAY",
-			"--column.period", "QUARTER",
-			"--column.value-type", "DECIMAL",
 			"--filter.left", "{name: market_cap, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}",
 			"--filter.op", "{name: GREATER_OR_EQUAL, args: [LEFT_INCLUSIVE]}",
 			"--filter.right", "[{value: 1000000000, variable: {name: today, lookback: ONE_DAY, modifier: {args: [30, DAY], name: SUBTRACT}, period: QUARTER}}]",
-			"--page-size", "25",
+			"--page-size", "1",
 			"--page-token", "U3RhaW5sZXNzIHJvY2tz",
 			"--sort-case-sensitive=true",
 			"--sort.field", "{name: market_cap, lookback: ONE_DAY, period: QUARTER, value_type: DECIMAL}",
@@ -358,14 +350,6 @@ func TestV1ScreenerSearchScreener(t *testing.T) {
 		pipeData := []byte("" +
 			"columns:\n" +
 			"  - name: market_cap\n" +
-			"    lookback: ONE_DAY\n" +
-			"    period: QUARTER\n" +
-			"    value_type: DECIMAL\n" +
-			"  - name: price\n" +
-			"    lookback: ONE_DAY\n" +
-			"    period: QUARTER\n" +
-			"    value_type: DECIMAL\n" +
-			"  - name: volume\n" +
 			"    lookback: ONE_DAY\n" +
 			"    period: QUARTER\n" +
 			"    value_type: DECIMAL\n" +
@@ -390,7 +374,7 @@ func TestV1ScreenerSearchScreener(t *testing.T) {
 			"              - DAY\n" +
 			"            name: SUBTRACT\n" +
 			"          period: QUARTER\n" +
-			"page_size: 25\n" +
+			"page_size: 1\n" +
 			"page_token: U3RhaW5sZXNzIHJvY2tz\n" +
 			"sort_case_sensitive: true\n" +
 			"sorts:\n" +

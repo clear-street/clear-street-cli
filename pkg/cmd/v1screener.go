@@ -382,7 +382,7 @@ var v1ScreenerSearchScreener = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[*string]{
 			Name:     "page-token",
-			Usage:    "Token for retrieving the next page of results. Contains encoded pagination state (limit + offset).\nWhen provided, page_size is ignored.",
+			Usage:    "Base64URL-encoded pagination token",
 			BodyPath: "page_token",
 		},
 		&requestflag.Flag[*bool]{

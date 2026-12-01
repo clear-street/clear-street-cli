@@ -46,7 +46,7 @@ var v1OmniFeedPostFeedEvent = requestflag.WithInnerFlags(cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "event",
-			Usage:    "The event to record.",
+			Usage:    "One interaction with one feed item.",
 			Required: true,
 			BodyPath: "event",
 		},
@@ -62,7 +62,7 @@ var v1OmniFeedPostFeedEvent = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "event.type",
-			Usage:      "What happened.",
+			Usage:      "What the caller did with a feed item.",
 			InnerField: "type",
 		},
 	},
