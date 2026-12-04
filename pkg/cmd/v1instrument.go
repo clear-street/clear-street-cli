@@ -182,7 +182,7 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:      "include-settled",
-			Usage:     "Also list settled and expired events, not only events with a listable market. Every market then counts as listable for the other filters, `title`, `categories`, and the open and close times. Default false. A request that takes longer than 30 seconds fails with `504`; narrow `search` or the filters and try again.",
+			Usage:     "Also list settled and expired events, not only events with a listable market. Every market then counts as listable for the other filters, `title`, `categories`, and the open and close times. Default false.",
 			QueryPath: "include_settled",
 		},
 		&requestflag.Flag[string]{
@@ -227,7 +227,7 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:      "statuses",
-			Usage:     "Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open), `UPCOMING` (every market opens in the future), `SETTLED` (every market is settled). Keeps events matching any listed status, judged over all of an event's markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled` does. A request listing `SETTLED` that takes longer than 30 seconds fails with `504`. Unrecognized values are ignored.",
+			Usage:     "Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open), `UPCOMING` (every market opens in the future), `SETTLED` (every market is settled). Keeps events matching any listed status, judged over all of an event's markets. Listing `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled` does. Unrecognized values are ignored.",
 			QueryPath: "statuses",
 		},
 	},
