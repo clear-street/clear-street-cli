@@ -190,6 +190,11 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those markets, in any status; the other filters still apply. Ids that match no market are reported: `207`, or `404` when none match.",
 			QueryPath: "market_ids",
 		},
+		&requestflag.Flag[string]{
+			Name:      "min-volume-24h",
+			Usage:     "Keeps events whose markets in the listing traded at least this many contracts in the last 24 hours, summed. Events with no stored volume are dropped. Must not be negative.",
+			QueryPath: "min_volume_24h",
+		},
 		&requestflag.Flag[map[string]any]{
 			Name:      "open-at",
 			QueryPath: "open_at",
@@ -217,7 +222,7 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:      "sort-by",
-			Usage:     "Sort key. Defaults to relevance when `search` is set, else the event code. Ties break on event code ascending.",
+			Usage:     "Sort key. Defaults to relevance when `search` is set, else the event code. Events with no value for a volume or move key come last in both directions. Ties break on event code ascending.",
 			QueryPath: "sort_by",
 		},
 		&requestflag.Flag[string]{
@@ -287,13 +292,18 @@ var v1InstrumentsGetPredictionMarkets = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "event-code",
-			Usage:     "Event code; returns the markets of the event. Mutually exclusive with `market_ids`.",
+			Usage:     "Event code; returns the markets of the event. Mutually exclusive with `market_ids`. With neither, returns every listable market.",
 			QueryPath: "event_code",
 		},
 		&requestflag.Flag[string]{
 			Name:      "market-ids",
-			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually exclusive with `event_code`.",
+			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction` or `min_volume_24h`.",
 			QueryPath: "market_ids",
+		},
+		&requestflag.Flag[string]{
+			Name:      "min-volume-24h",
+			Usage:     "Keeps markets traded at least this many contracts in the last 24 hours. Markets with no stored volume are dropped. Must not be negative.",
+			QueryPath: "min_volume_24h",
 		},
 		&requestflag.Flag[int64]{
 			Name:      "page-size",
@@ -307,8 +317,18 @@ var v1InstrumentsGetPredictionMarkets = cli.Command{
 			QueryPath: "page_token",
 		},
 		&requestflag.Flag[string]{
+			Name:      "sort-by",
+			Usage:     "Sort key. Defaults to the market ticker. Markets with no value for the key come last in both directions. Ties break on market ticker ascending. Not combinable with `market_ids`.",
+			QueryPath: "sort_by",
+		},
+		&requestflag.Flag[string]{
+			Name:      "sort-direction",
+			Usage:     "Sort direction. Defaults to ascending.",
+			QueryPath: "sort_direction",
+		},
+		&requestflag.Flag[string]{
 			Name:      "statuses",
-			Usage:     "Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`, `SETTLED`. Defaults to `OPEN` with `event_code` and to every status with `market_ids`. Unrecognized values are ignored.",
+			Usage:     "Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`, `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are accepted. Unrecognized values are ignored.",
 			QueryPath: "statuses",
 		},
 	},
