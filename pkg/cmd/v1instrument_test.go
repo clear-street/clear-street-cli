@@ -80,7 +80,9 @@ func TestV1InstrumentsGetPredictionEvents(t *testing.T) {
 			"--close-at", "{gt: gt, gte: gte, lt: lt, lte: lte}",
 			"--include-markets=true",
 			"--include-settled=true",
+			"--leagues", "leagues",
 			"--market-ids", "market_ids",
+			"--market-types", "market_types",
 			"--min-volume-24h", "min_volume_24h",
 			"--open-at", "{gt: gt, gte: gte, lt: lt, lte: lte}",
 			"--page-size", "1",
@@ -90,6 +92,7 @@ func TestV1InstrumentsGetPredictionEvents(t *testing.T) {
 			"--sort-by", "OPEN_AT",
 			"--sort-direction", "ASC",
 			"--statuses", "statuses",
+			"--tags", "tags",
 		)
 	})
 
@@ -109,7 +112,9 @@ func TestV1InstrumentsGetPredictionEvents(t *testing.T) {
 			"--close-at.lte", "lte",
 			"--include-markets=true",
 			"--include-settled=true",
+			"--leagues", "leagues",
 			"--market-ids", "market_ids",
+			"--market-types", "market_types",
 			"--min-volume-24h", "min_volume_24h",
 			"--open-at.gt", "gt",
 			"--open-at.gte", "gte",
@@ -122,6 +127,7 @@ func TestV1InstrumentsGetPredictionEvents(t *testing.T) {
 			"--sort-by", "OPEN_AT",
 			"--sort-direction", "ASC",
 			"--statuses", "statuses",
+			"--tags", "tags",
 		)
 	})
 }

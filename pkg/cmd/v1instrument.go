@@ -186,9 +186,19 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			QueryPath: "include_settled",
 		},
 		&requestflag.Flag[string]{
+			Name:      "leagues",
+			Usage:     "Comma-separated leagues. Keeps events of any of them, ignoring case.",
+			QueryPath: "leagues",
+		},
+		&requestflag.Flag[string]{
 			Name:      "market-ids",
 			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those markets, in any status; the other filters still apply. Ids that match no market are reported: `207`, or `404` when none match.",
 			QueryPath: "market_ids",
+		},
+		&requestflag.Flag[string]{
+			Name:      "market-types",
+			Usage:     "Comma-separated market types, such as `Games` or `Futures`. Keeps events with any of them, ignoring case. A value that ends in `s` also matches without it: `Games` matches the market type `Game`.",
+			QueryPath: "market_types",
 		},
 		&requestflag.Flag[string]{
 			Name:      "min-volume-24h",
@@ -234,6 +244,11 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Name:      "statuses",
 			Usage:     "Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open), `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every market is settled). Keeps events matching any listed status, judged over all of an event's markets; an event's `status` is the value it matches. Listing `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled` does. Unrecognized values are ignored.",
 			QueryPath: "statuses",
+		},
+		&requestflag.Flag[string]{
+			Name:      "tags",
+			Usage:     "Comma-separated tags. Keeps events with any of them, ignoring case.",
+			QueryPath: "tags",
 		},
 	},
 	Action:          handleV1InstrumentsGetPredictionEvents,
