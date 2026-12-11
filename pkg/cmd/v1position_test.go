@@ -89,10 +89,12 @@ func TestV1PositionsGetPositions(t *testing.T) {
 			"--api-key", "string",
 			"v1:positions", "get-positions",
 			"--account-id", "0",
+			"--event-code", "string",
 			"--instrument-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--instrument-type", "COMMON_STOCK",
 			"--page-size", "1",
 			"--page-token", "U3RhaW5sZXNzIHJvY2tz",
+			"--series-code", "string",
 			"--sort-by", "SYMBOL",
 			"--sort-direction", "ASC",
 		)

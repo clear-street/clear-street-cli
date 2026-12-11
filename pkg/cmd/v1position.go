@@ -116,6 +116,11 @@ var v1PositionsGetPositions = cli.Command{
 			PathParam: "account_id",
 		},
 		&requestflag.Flag[[]string]{
+			Name:      "event-code",
+			Usage:     "> **Alpha** — this parameter is experimental and may change or be removed at any time.\n\nComma-separated event codes. Returns only event contract positions in these events, or in the series in `series_codes`. Matched case-insensitively; unknown codes match nothing.",
+			QueryPath: "event_codes",
+		},
+		&requestflag.Flag[[]string]{
 			Name:      "instrument-id",
 			Usage:     "Comma-separated instrument identifiers",
 			QueryPath: "instrument_ids",
@@ -135,6 +140,11 @@ var v1PositionsGetPositions = cli.Command{
 			Name:      "page-token",
 			Usage:     "Token for retrieving the next or previous page of results. Contains encoded pagination state; when provided, page_size is ignored.",
 			QueryPath: "page_token",
+		},
+		&requestflag.Flag[[]string]{
+			Name:      "series-code",
+			Usage:     "> **Alpha** — this parameter is experimental and may change or be removed at any time.\n\nComma-separated series codes. Returns only event contract positions in these series, or in the events in `event_codes`. Matched case-insensitively; unknown codes match nothing.",
+			QueryPath: "series_codes",
 		},
 		&requestflag.Flag[string]{
 			Name:      "sort-by",
