@@ -175,6 +175,10 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Name:      "close-at",
 			QueryPath: "close_at",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:      "event-at",
+			QueryPath: "event_at",
+		},
 		&requestflag.Flag[bool]{
 			Name:      "include-markets",
 			Usage:     "Embed a summary of every market of each event, in any status. Default false.",
@@ -273,6 +277,28 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		&requestflag.InnerFlag[string]{
 			Name:       "close-at.lte",
 			Usage:      "Return only rows where `close_at` is on or before the given value. A bare `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches through the end of that day. See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for accepted formats, bare-date expansion, and combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "lte",
+		},
+	},
+	"event-at": {
+		&requestflag.InnerFlag[string]{
+			Name:       "event-at.gt",
+			Usage:      "Return only rows where `event_at` is strictly after the given value. A bare `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches from the start of the following day. See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for accepted formats, bare-date expansion, and combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "gt",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "event-at.gte",
+			Usage:      "Return only rows where `event_at` is on or after the given value. A bare `YYYY-MM-DD` date expands to the start of that day (UTC). See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for accepted formats, bare-date expansion, and combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "gte",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "event-at.lt",
+			Usage:      "Return only rows where `event_at` is strictly before the given value. A bare `YYYY-MM-DD` date expands to the start of that day (UTC). See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for accepted formats, bare-date expansion, and combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "lt",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "event-at.lte",
+			Usage:      "Return only rows where `event_at` is on or before the given value. A bare `YYYY-MM-DD` date expands to the end of that day (UTC), so this matches through the end of that day. See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for accepted formats, bare-date expansion, and combining bounds. Returns 400 if the resulting range is inverted.",
 			InnerField: "lte",
 		},
 	},
