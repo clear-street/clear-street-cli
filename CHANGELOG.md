@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.13.0](https://github.com/clear-street/clear-street-cli/compare/v0.12.0...v0.13.0) (2026-12-14)
+
+
+### Features
+
+* **api:** api update ([f5c78d7](https://github.com/clear-street/clear-street-cli/commit/f5c78d75582942abb1438a337b3f79c81f909d66))
+* **api:** api update ([850d695](https://github.com/clear-street/clear-street-cli/commit/850d69577c61bfa2240480df33c2c57763416e0c))
+* **api:** api update ([a0380ca](https://github.com/clear-street/clear-street-cli/commit/a0380ca59c02b13bcd1327f344145e49308128e3))
+* **api:** api update ([efc83d0](https://github.com/clear-street/clear-street-cli/commit/efc83d0e61d6724f6e3ecf2ad1015aaeb1525088))
+
+
+### Bug Fixes
+
+* **api:** codegen update ([754f266](https://github.com/clear-street/clear-street-cli/commit/754f26673d4d435a9fad2540b4313f2134d5ad19))
+* **api:** codegen update ([c116145](https://github.com/clear-street/clear-street-cli/commit/c11614515c1a3b89fb32cc7bf736ea27aef52be0))
+
 ## [0.12.0](https://github.com/clear-street/clear-street-cli/compare/v0.11.0...v0.12.0) (2026-12-11)
 
 
