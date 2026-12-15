@@ -179,6 +179,11 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Name:      "event-at",
 			QueryPath: "event_at",
 		},
+		&requestflag.Flag[[]string]{
+			Name:      "frequency",
+			Usage:     "> **Alpha** — this parameter is experimental and may change or be removed at any time.\n\nComma-separated series frequencies: `FIFTEEN_MIN`, `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `QUARTERLY`, `ANNUAL`, `ONE_OFF`, `CUSTOM`. Keeps events matching any listed frequency, ignoring case. Unrecognized values are ignored. A supplied list with no recognized values matches no events.",
+			QueryPath: "frequencies",
+		},
 		&requestflag.Flag[bool]{
 			Name:      "include-markets",
 			Usage:     "Embed a summary of every market of each event, in any status. Default false.",
