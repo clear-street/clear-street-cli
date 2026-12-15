@@ -166,9 +166,9 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 	Usage:   "> **Alpha** — this endpoint is experimental and may change or be removed at any\n> time.",
 	Suggest: true,
 	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "categories",
-			Usage:     "Comma-separated categories. Keeps events with a listable market in any of them, ignoring case.",
+		&requestflag.Flag[[]string]{
+			Name:      "category",
+			Usage:     "Comma-separated categories. Keeps events with a listable market in any of them, ignoring case. An empty value is the same as omitting it.",
 			QueryPath: "categories",
 		},
 		&requestflag.Flag[map[string]any]{
@@ -194,19 +194,19 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Usage:     "Also list settled and expired events, not only events with a listable market. Every market then counts as listable for the other filters, `title`, `categories`, and the open and close times. Default false.",
 			QueryPath: "include_settled",
 		},
-		&requestflag.Flag[string]{
-			Name:      "leagues",
-			Usage:     "Comma-separated leagues. Keeps events of any of them, ignoring case.",
+		&requestflag.Flag[[]string]{
+			Name:      "league",
+			Usage:     "Comma-separated leagues. Keeps events of any of them, ignoring case. An empty value is the same as omitting it.",
 			QueryPath: "leagues",
 		},
-		&requestflag.Flag[string]{
-			Name:      "market-ids",
-			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those markets, in any status; the other filters still apply. Ids that match no market are reported: `207`, or `404` when none match.",
+		&requestflag.Flag[[]string]{
+			Name:      "market-id",
+			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those markets, in any status; the other filters still apply. Ids that match no market are reported: `207`, or `404` when none match. An empty value returns `400`.",
 			QueryPath: "market_ids",
 		},
-		&requestflag.Flag[string]{
-			Name:      "market-types",
-			Usage:     "Comma-separated market types, such as `Games` or `Futures`. Keeps events with any of them, ignoring case. A value that ends in `s` also matches without it: `Games` matches the market type `Game`.",
+		&requestflag.Flag[[]string]{
+			Name:      "market-type",
+			Usage:     "Comma-separated market types, such as `Games` or `Futures`. Keeps events with any of them, ignoring case. A value that ends in `s` also matches without it: `Games` matches the market type `Game`. An empty value is the same as omitting it.",
 			QueryPath: "market_types",
 		},
 		&requestflag.Flag[string]{
@@ -234,9 +234,9 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Usage:     "Keeps events whose code, series code, or a market's question or title contains every word, matched by prefix and English stem, ignoring case. Searches listable events, or every event with `include_settled`. A word of four or more letters that matches nothing is replaced by up to three close spellings. Without `sort_by`, orders by relevance, closest spellings first.",
 			QueryPath: "search",
 		},
-		&requestflag.Flag[string]{
-			Name:      "series-codes",
-			Usage:     "Comma-separated series codes. Keeps events of those series, ignoring case.",
+		&requestflag.Flag[[]string]{
+			Name:      "series-code",
+			Usage:     "Comma-separated series codes. Keeps events of those series, ignoring case. An empty value is the same as omitting it.",
 			QueryPath: "series_codes",
 		},
 		&requestflag.Flag[string]{
@@ -249,14 +249,14 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			Usage:     "Sort direction. Defaults to ascending. Ignored when sorting by relevance.",
 			QueryPath: "sort_direction",
 		},
-		&requestflag.Flag[string]{
-			Name:      "statuses",
-			Usage:     "Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open), `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every market is settled). Keeps events matching any listed status, judged over all of an event's markets; an event's `status` is the value it matches. Listing `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled` does. Unrecognized values are ignored.",
+		&requestflag.Flag[[]string]{
+			Name:      "status",
+			Usage:     "Comma-separated lifecycle statuses to keep: `ACTIVE` (a market is open), `UPCOMING` (every market opens in the future, not all settled), `SETTLED` (every market is settled). Keeps events matching any listed status, judged over all of an event's markets; an event's `status` is the value it matches. Listing `UPCOMING` or `SETTLED` counts every market of an event, as `include_settled` does. Unrecognized values are ignored. An empty value is the same as omitting it.",
 			QueryPath: "statuses",
 		},
-		&requestflag.Flag[string]{
-			Name:      "tags",
-			Usage:     "Comma-separated tags. Keeps events with any of them, ignoring case.",
+		&requestflag.Flag[[]string]{
+			Name:      "tag",
+			Usage:     "Comma-separated tags. Keeps events with any of them, ignoring case. An empty value is the same as omitting it.",
 			QueryPath: "tags",
 		},
 	},
@@ -341,9 +341,9 @@ var v1InstrumentsGetPredictionMarkets = cli.Command{
 			Usage:     "Event code; returns the markets of the event. Mutually exclusive with `market_ids`. With neither, returns every listable market.",
 			QueryPath: "event_code",
 		},
-		&requestflag.Flag[string]{
-			Name:      "market-ids",
-			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction` or `min_volume_24h`.",
+		&requestflag.Flag[[]string]{
+			Name:      "market-id",
+			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100, in any status. Mutually exclusive with `event_code`, and not combinable with `sort_by`, `sort_direction` or `min_volume_24h`. An empty value returns `400`.",
 			QueryPath: "market_ids",
 		},
 		&requestflag.Flag[string]{
@@ -372,9 +372,9 @@ var v1InstrumentsGetPredictionMarkets = cli.Command{
 			Usage:     "Sort direction. Defaults to ascending.",
 			QueryPath: "sort_direction",
 		},
-		&requestflag.Flag[string]{
-			Name:      "statuses",
-			Usage:     "Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`, `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are accepted. Unrecognized values are ignored.",
+		&requestflag.Flag[[]string]{
+			Name:      "status",
+			Usage:     "Comma-separated statuses to keep: `OPEN`, `UNOPENED`, `PAUSED`, `CLOSED`, `SETTLED`. Defaults to `OPEN` with `event_code` or no selector, and to every status with `market_ids`. Without a selector only `OPEN` and `UNOPENED` are accepted. Unrecognized values are ignored. An empty value is the same as omitting it.",
 			QueryPath: "statuses",
 		},
 	},
@@ -387,9 +387,9 @@ var v1InstrumentsGetPredictionSeries = cli.Command{
 	Usage:   "> **Alpha** — this endpoint is experimental and may change or be removed at any\n> time.",
 	Suggest: true,
 	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "categories",
-			Usage:     "Comma-separated categories. Keeps series with a market in any of them, ignoring case.",
+		&requestflag.Flag[[]string]{
+			Name:      "category",
+			Usage:     "Comma-separated categories. Keeps series with a market in any of them, ignoring case. An empty value is the same as omitting it.",
 			QueryPath: "categories",
 		},
 		&requestflag.Flag[int64]{
