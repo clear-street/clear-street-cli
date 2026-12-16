@@ -14,7 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-var v1InstrumentDataGetAllInstrumentEvents = cli.Command{
+var v1InstrumentDataGetAllInstrumentEvents = requestflag.WithInnerFlags(cli.Command{
 	Name:    "get-all-instrument-events",
 	Usage:   "List instrument events across all securities, grouped by date. Results are\npaginated via `page_size` / `page_token`; a date's events may span two pages.",
 	Suggest: true,
@@ -33,6 +33,10 @@ var v1InstrumentDataGetAllInstrumentEvents = cli.Command{
 			Name:      "instrument-id",
 			Usage:     "Filter by instrument. Comma-separated instrument IDs (UUID) or symbols (equity tickers or OSI option symbols). Example: `instrument_ids=550e8400-e29b-41d4-a716-446655440000,AAPL`.",
 			QueryPath: "instrument_ids",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:      "market-cap",
+			QueryPath: "market_cap",
 		},
 		&requestflag.Flag[int64]{
 			Name:      "page-size",
@@ -53,7 +57,30 @@ var v1InstrumentDataGetAllInstrumentEvents = cli.Command{
 	},
 	Action:          handleV1InstrumentDataGetAllInstrumentEvents,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"market-cap": {
+		&requestflag.InnerFlag[float64]{
+			Name:       "market-cap.gt",
+			Usage:      "Return only rows where the instrument's current market cap in USD is strictly greater than the given value. Events for instruments with no market cap are excluded. Market cap is refreshed from fundamentals, not live. Send a plain non-negative number (no scientific notation). See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "gt",
+		},
+		&requestflag.InnerFlag[float64]{
+			Name:       "market-cap.gte",
+			Usage:      "Return only rows where the instrument's current market cap in USD is greater than or equal to the given value. Events for instruments with no market cap are excluded. Market cap is refreshed from fundamentals, not live. Send a plain non-negative number (no scientific notation). See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "gte",
+		},
+		&requestflag.InnerFlag[float64]{
+			Name:       "market-cap.lt",
+			Usage:      "Return only rows where the instrument's current market cap in USD is strictly less than the given value. Events for instruments with no market cap are excluded. Market cap is refreshed from fundamentals, not live. Send a plain non-negative number (no scientific notation). See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "lt",
+		},
+		&requestflag.InnerFlag[float64]{
+			Name:       "market-cap.lte",
+			Usage:      "Return only rows where the instrument's current market cap in USD is less than or equal to the given value. Events for instruments with no market cap are excluded. Market cap is refreshed from fundamentals, not live. Send a plain non-negative number (no scientific notation). See [Range filters](https://docs.clearstreet.com/guides/api-fundamentals#range-filters) for combining bounds. Returns 400 if the resulting range is inverted.",
+			InnerField: "lte",
+		},
+	},
+})
 
 var v1InstrumentDataGetInstrumentAnalystConsensus = cli.Command{
 	Name:    "get-instrument-analyst-consensus",

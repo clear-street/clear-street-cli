@@ -18,6 +18,29 @@ func TestV1InstrumentDataGetAllInstrumentEvents(t *testing.T) {
 			"--event-type", "EARNINGS",
 			"--from-date", "from_date",
 			"--instrument-id", "x",
+			"--market-cap", "{gt: 0, gte: 0, lt: 0, lte: 0}",
+			"--page-size", "1",
+			"--page-token", "U3RhaW5sZXNzIHJvY2tz",
+			"--to-date", "to_date",
+		)
+	})
+
+	t.Run("inner flags", func(t *testing.T) {
+		// Check that inner flags have been set up correctly
+		requestflag.CheckInnerFlags(v1InstrumentDataGetAllInstrumentEvents)
+
+		// Alternative argument passing style using inner flags
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"v1:instrument-data", "get-all-instrument-events",
+			"--event-type", "EARNINGS",
+			"--from-date", "from_date",
+			"--instrument-id", "x",
+			"--market-cap.gt", "0",
+			"--market-cap.gte", "0",
+			"--market-cap.lt", "0",
+			"--market-cap.lte", "0",
 			"--page-size", "1",
 			"--page-token", "U3RhaW5sZXNzIHJvY2tz",
 			"--to-date", "to_date",
