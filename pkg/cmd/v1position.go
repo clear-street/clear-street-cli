@@ -198,7 +198,7 @@ var v1PositionsSubmitPositionInstructions = requestflag.WithInnerFlags(cli.Comma
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "instruction.client-instruction-id",
-			Usage:      "Caller-supplied idempotency key. Echoed on the response. The server\ngenerates a unique id when omitted.",
+			Usage:      "Caller-supplied reference, echoed on the response; the server generates\none when omitted. Not required to be unique and never used to address\nthe instruction: cancel and look it up by the server-assigned `id`.\nResubmitting an instruction that is still live for the same contract,\ninstruction type and business day is rejected with\n`DUPLICATE_INSTRUCTION`, whose `existing_id` is the live instruction's\n`id`.",
 			InnerField: "client_instruction_id",
 		},
 	},
