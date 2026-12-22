@@ -167,7 +167,7 @@ var v1OrdersGetOrders = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:      "is-multi-leg",
-			Usage:     "> **Alpha** — this parameter is experimental and may change or be removed at any time.\n\nFilter by whether the order is a multileg strategy. Omitted returns all orders; true returns only multileg orders; false excludes them.",
+			Usage:     "Filter by whether the order is a multileg strategy. Omitted returns all orders; true returns only multileg orders; false excludes them.",
 			QueryPath: "is_multi_leg",
 		},
 		&requestflag.Flag[[]string]{
