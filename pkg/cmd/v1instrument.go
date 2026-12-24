@@ -180,6 +180,11 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 			QueryPath: "event_at",
 		},
 		&requestflag.Flag[[]string]{
+			Name:      "event-code",
+			Usage:     "Comma-separated event codes, 1-100. Matches case-insensitively. Looks up events in any status. The other filters still apply. Unknown codes are reported in uppercase with `207`, or `404` when none exist. An empty value returns `400`. Mutually exclusive with `market_ids`.",
+			QueryPath: "event_codes",
+		},
+		&requestflag.Flag[[]string]{
 			Name:      "frequency",
 			Usage:     "> **Alpha** — this parameter is experimental and may change or be removed at any time.\n\nComma-separated series frequencies: `FIFTEEN_MIN`, `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`, `QUARTERLY`, `ANNUAL`, `ONE_OFF`, `CUSTOM`. Keeps events matching any listed frequency, ignoring case. Unrecognized values are ignored. A supplied list with no recognized values matches no events.",
 			QueryPath: "frequencies",
@@ -191,7 +196,7 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:      "include-settled",
-			Usage:     "Also list settled and expired events, not only events with a listable market. Every market then counts as listable for the other filters, `title`, `categories`, and the open and close times. Default false.",
+			Usage:     "Also list settled and expired events, not only events with a listable market. Every market then counts as listable for the other filters, `title`, `categories`, and the open and close times. Default false. With `event_codes`, every market counts regardless of this setting.",
 			QueryPath: "include_settled",
 		},
 		&requestflag.Flag[[]string]{
@@ -201,7 +206,7 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:      "market-id",
-			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those markets, in any status; the other filters still apply. Ids that match no market are reported: `207`, or `404` when none match. An empty value returns `400`.",
+			Usage:     "Comma-separated market ids (UUID) or tickers, 1-100. Keeps events of those markets, in any status; the other filters still apply. Ids that match no market are reported: `207`, or `404` when none match. An empty value returns `400`. Mutually exclusive with `event_codes`.",
 			QueryPath: "market_ids",
 		},
 		&requestflag.Flag[[]string]{
@@ -231,7 +236,7 @@ var v1InstrumentsGetPredictionEvents = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:      "search",
-			Usage:     "Keeps events whose code, series code, or a market's question or title contains every word, matched by prefix and English stem, ignoring case. Searches listable events, or every event with `include_settled`. A word of four or more letters that matches nothing is replaced by up to three close spellings. Without `sort_by`, orders by relevance, closest spellings first.",
+			Usage:     "Keeps events whose code, series code, or a market's question or title contains every word, matched by prefix and English stem, ignoring case. Searches listable events by default. A word of four or more letters that matches nothing is replaced by up to three close spellings. Without `sort_by`, orders by relevance, closest spellings first.",
 			QueryPath: "search",
 		},
 		&requestflag.Flag[[]string]{
