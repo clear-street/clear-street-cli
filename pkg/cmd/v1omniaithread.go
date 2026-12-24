@@ -26,6 +26,7 @@ var v1OmniAIThreadsCreateMessage = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "text",
+			Usage:    "Follow-up message. Tabs and line breaks are the only allowed control characters.",
 			Required: true,
 			BodyPath: "text",
 		},
@@ -88,10 +89,12 @@ var v1OmniAIThreadsCreateThread = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[*string]{
 			Name:     "text",
+			Usage:    "Instant-chat message. Tabs and line breaks are the only allowed control characters.",
 			BodyPath: "text",
 		},
 		&requestflag.Flag[*string]{
 			Name:     "thesis",
+			Usage:    "Research thesis. Tabs and line breaks are the only allowed control characters.",
 			BodyPath: "thesis",
 		},
 	},
