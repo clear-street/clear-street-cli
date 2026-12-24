@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.17.0](https://github.com/clear-street/clear-street-cli/compare/v0.16.0...v0.17.0) (2026-12-24)
+
+
+### Features
+
+* **api:** api update ([6ca5a94](https://github.com/clear-street/clear-street-cli/commit/6ca5a941d754c06a3493fa9f36e125d9e10de858))
+* **api:** api update ([ec57d53](https://github.com/clear-street/clear-street-cli/commit/ec57d53ee58673e9c71e91616c029c6530f70d80))
+* **api:** api update ([f4faa23](https://github.com/clear-street/clear-street-cli/commit/f4faa2302e6a8451f0f97d2589bbaf3f12dca7dd))
+* **api:** api update ([fb7b4c4](https://github.com/clear-street/clear-street-cli/commit/fb7b4c44dfc44f56036b2088fdc0baa280085e7c))
+* **api:** api update ([654fb1b](https://github.com/clear-street/clear-street-cli/commit/654fb1bcc9567323cc4deaeafb73da6adb11fb28))
+
+
+### Bug Fixes
+
+* **api:** codegen update ([6368279](https://github.com/clear-street/clear-street-cli/commit/6368279ff36f41eba426df69ed408819e983ec83))
+
+
+### Chores
+
+* merge production main (release 0.16.0) into staging ([9d4b1d8](https://github.com/clear-street/clear-street-cli/commit/9d4b1d8931cfb1c03e64c2c919bf92a173cc0903))
+
 ## [0.16.0](https://github.com/clear-street/clear-street-cli/compare/v0.15.0...v0.16.0) (2026-12-17)
 
 
